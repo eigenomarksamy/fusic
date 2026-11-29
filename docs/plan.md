@@ -5,9 +5,11 @@ of the product is built yet. This plan holds the bootstrap (B2), the first
 code, done, which set up the Python project, its tests and CI. It also
 holds this repository's ecosystem onboarding (EO1–EO4, EO6 and EO13), all
 done, and its adoption of the ecosystem's standards (DOC7,
-SCM7), with its backlog's move into GitHub issues (MIG7). The first
-release's tickets go here, in a lane of their own, once
-they are planned.
+SCM7), with its backlog's move into GitHub issues (MIG7). Live coding
+(LC1–LC3) is the first of the product: a REPL in the browser that makes
+sounds from code, with visuals synced to the waves. Whether it is the first
+release is an open question of its lane. The first release's tickets go
+here, in a lane of their own, once they are planned.
 
 ## How this plan works
 
@@ -24,6 +26,7 @@ they are planned.
   | DOC | The product's documents: vision, architecture, design, testing strategy, and verification and validation |
   | SCM | Source control and delivery: CI, branching, protection, releases and versioning |
   | MIG | The backlog moves into GitHub issues: the cutover to GitHub as its home |
+  | LC | Live coding: a REPL in the browser that makes sounds from code, and its visuals |
 
   The session that plans the first release adds its lane to this table, with
   a prefix other than EO. The ecosystem's shared rules, which `CLAUDE.md`
@@ -51,6 +54,9 @@ they are planned.
 | Ticket | Title | Size | Needs | Status |
 | --- | --- | --- | --- | --- |
 | [B2](#b2) | The walking skeleton: Python with uv, a test and CI on Linux | s | none | done |
+| [LC1](#lc1) | Timing spike: Python patterns in a worker, TypeScript on Web Audio | m | none | todo |
+| [LC2](#lc2) | The REPL: live-coded patterns, sounds from scratch | tbd | [LC1](#lc1), question 2 | todo |
+| [LC3](#lc3) | Visuals synced to the waves | tbd | [LC2](#lc2), question 3 | todo |
 | [EO1](#eo1) | `project.yaml` | s | none | done |
 | [EO2](#eo2) | `CLAUDE.md` with the shared rules | s | none | done |
 | [EO3](#eo3) | Confidential work stays out | s | none | done |
@@ -124,6 +130,127 @@ release's to plan.
   pytest on `ubuntu-latest` for every push and pull request, with a summary of
   each step, and its first run passed on Python 3.14.4, the runner's own,
   where Windows used 3.14.9. `ae3fc1e`.
+
+## Live coding
+
+A REPL in the browser: code written in fusic's own pattern language plays
+sounds built from scratch, from oscillators, envelopes and filters, with no
+samples. An edit is heard from the next cycle, and visuals draw the waves in
+sync with the sound. The language is fusic's own, inspired by live-coding
+REPLs such as Strudel, and none of their code is copied.
+
+**Design.** The owner chose on 2026-11-29 to run it in the browser, with
+the patterns in Python and the time-critical parts in TypeScript (open
+question 1). Timing is the risk, so the design keeps every note on the
+audio clock:
+
+- **Patterns are pure functions of time.** A pattern plays nothing: asked
+  for a span of cycles, it returns the events in it, each with its exact
+  start and end. The language's speed then decides only how fast a span is
+  computed, never when a note sounds.
+- **Python runs the patterns, in a Web Worker,** on Pyodide or MicroPython,
+  which [LC1](#lc1) chooses between. The same code runs in CPython under
+  `uv run pytest`.
+- **A TypeScript scheduler books ahead on the audio clock.** Every 25 ms or
+  so, it asks the worker for the next 100 to 200 ms of events and books each
+  at its time with Web Audio, through `start(t)` and `setValueAtTime(t)`. A
+  stalled main thread then delays an edit, never a note.
+- **Sound is made on the audio thread,** by Web Audio's own nodes, or an
+  AudioWorklet for what they can't make. Python never runs there.
+- **An edit takes effect on the next cycle,** so the new pattern replaces the
+  old one on a boundary, never mid-note.
+- **Visuals follow the audio clock,** reading its output time and an
+  `AnalyserNode` each frame, so they stay within one frame of the sound.
+
+### Questions for the owner
+
+1. **Where Python runs:** answered by the owner on 2026-11-29: in the
+   browser, as the design above says.
+2. **Is live coding the first release?** If it is, the vision
+   ([DOC7](#doc7)) is written first, and [LC2](#lc2) waits on it.
+3. **Where the visuals live:** here, or as an engine in `creative_coding`,
+   which would share this lane, its tickets numbered in it. [LC3](#lc3) waits
+   on the answer.
+4. **Where it runs:** locally, or as a page under eigenomar.com, which adds a
+   deployment, the headers a shared memory buffer between threads needs,
+   and the parked tab icon. Nothing is served beyond the local machine until
+   it is answered.
+
+<a id="lc1"></a>
+
+### LC1 · Timing spike: Python patterns in a worker, TypeScript on Web Audio · m
+
+- **Do:** prove the design's timing before building on it, with the smallest
+  code that shows it.
+  - **Patterns:** a minimal pattern engine in Python, in `src/fusic/`: a
+    pattern answers a span of cycles with its events, and a sequence, a stack
+    and a change of speed are enough to build a rhythm from.
+  - **Runtimes:** the same engine, unchanged, in a Web Worker on Pyodide and
+    on MicroPython.
+  - **Scheduler:** in TypeScript, booking each event ahead on the audio
+    clock, with an oscillator and a gain envelope per note.
+  - **Page:** plays a fixed pattern, picks the runtime, and reports what it
+    measures.
+  - **Toolchain:** the smallest JavaScript toolchain that builds and checks
+    the TypeScript on Windows and Linux, chosen here.
+- **Needs:** nothing.
+- **Done when:**
+  - [ ] `uv run pytest` tests the pattern engine: for a pattern and a span,
+        the events and their times.
+  - [ ] the page plays the pattern in Chrome and Firefox on Windows, from
+        Pyodide and from MicroPython.
+  - [ ] for each runtime, over five minutes at 120 BPM with the main thread
+        stalled for 50 ms every second, no event is booked after its start
+        time, as the page's log shows.
+  - [ ] the result records each runtime's cold start, from loading the page
+        to the first note, its time to compute 200 ms of events, and its
+        count of late events. It chooses the runtime for [LC2](#lc2), or
+        says why Python can't keep time.
+  - [ ] the TypeScript's build and checks run on Windows and Linux, CI runs
+        them, and `CLAUDE.md`'s commands list them.
+- **Not in it:** the editor, live edits, sounds beyond a sine with an
+  envelope, the visuals and any deployment.
+
+<a id="lc2"></a>
+
+### LC2 · The REPL: live-coded patterns, sounds from scratch · tbd
+
+- **Do:** an editor on the page, where Python code defines patterns.
+  Evaluating it runs the code in the worker on the runtime [LC1](#lc1)
+  chose, and the new pattern replaces the playing one at the next cycle.
+  Sounds are built from oscillators of each shape, envelopes and filters, on
+  Web Audio's nodes, with no samples.
+- **Needs:** [LC1](#lc1), and open question 2. Its size is set once LC1 is
+  done.
+- **Done when:**
+  - [ ] an edit to a playing pattern, once evaluated, is heard from the next
+        cycle, with no gap or doubled note at the boundary.
+  - [ ] code with an error keeps the last good pattern playing, and the page
+        shows the error.
+  - [ ] a pattern can choose the oscillator's shape (sine, square, saw or
+        triangle), its envelope and a filter for each note.
+  - [ ] evaluating and stopping work by keyboard.
+  - [ ] `uv run pytest` covers the pattern language, and the TypeScript's
+        checks pass on Windows and Linux.
+- **Not in it:** the visuals ([LC3](#lc3)), samples, and serving it beyond
+  the local machine (open question 4).
+
+<a id="lc3"></a>
+
+### LC3 · Visuals synced to the waves · tbd
+
+- **Do:** draw the waveform of what plays, and mark each event as it sounds,
+  in time with the audio clock rather than the page's own.
+- **Needs:** [LC2](#lc2), and open question 3. Open question 4 too, if
+  it needs a memory buffer shared between threads. Its size is set once
+  they are answered.
+- **Done when:**
+  - [ ] the visuals show the waveform of what plays and mark each event.
+  - [ ] measured over a minute, each mark lands within one frame of its
+        note's start, about 17 ms at 60 Hz.
+  - [ ] the visuals pause without stopping the sound, and follow the
+        browser's reduced-motion setting.
+- **Not in it:** visuals that steer the sound.
 
 ## Ecosystem onboarding
 
@@ -313,6 +440,14 @@ moves this plan's tickets there, once ST3 is built.
 
 ## Log
 
+- 2026-11-29 · plan · Added the live-coding lane, LC1–LC3, from the owner's
+  idea: "adding something like Strudel REPL in the workspace of fusic, python
+  based preferably and works on browser to create sounds from scratch, visual
+  syncing with different waves (might be a shared lane with
+  creative_coding)". The owner chose the browser, with Python for the
+  patterns and TypeScript on Web Audio for the timing, and LC1 proves the
+  timing first. LC1 is #5, `ready`. LC2, #6, is blocked by #5, and LC3, #7,
+  by #6. Questions 2–4 stay open.
 - 2026-11-27 · EO13 · EO13 is done: B2's CI job covers Linux, and the tests
   pass when started from `c:\` as well as from `C:\`. The ecosystem
   onboarding is complete.
