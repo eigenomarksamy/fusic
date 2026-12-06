@@ -417,7 +417,7 @@ moves this plan's tickets there, once ST3 is built.
 
 <a id="mig7"></a>
 
-### MIG7 · The backlog moves into GitHub issues · tbd
+### MIG7 · The backlog moves into GitHub issues · xs
 
 - **Do:** move this plan's planning to GitHub all at once, following the
   cutover steps of the ecosystem's standard `meta-eigenomar` ST3. Each open
@@ -440,6 +440,8 @@ moves this plan's tickets there, once ST3 is built.
 
 ## Log
 
+- 2026-12-06 · plan · MIG7's heading takes its size from the Project, xs,
+  which the index already had.
 - 2026-11-29 · plan · Added the live-coding lane, LC1–LC3, from the owner's
   idea: "adding something like Strudel REPL in the workspace of fusic, python
   based preferably and works on browser to create sounds from scratch, visual
