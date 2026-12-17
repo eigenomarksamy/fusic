@@ -55,8 +55,8 @@ here, in a lane of their own, once they are planned.
 | --- | --- | --- | --- | --- |
 | [B2](#b2) | The walking skeleton: Python with uv, a test and CI on Linux | s | none | done |
 | [LC1](#lc1) | Timing spike: Python patterns in a worker, TypeScript on Web Audio | m | none | todo |
-| [LC2](#lc2) | The REPL: live-coded patterns, sounds from scratch | tbd | [LC1](#lc1), question 2 | todo |
-| [LC3](#lc3) | Visuals synced to the waves | tbd | [LC2](#lc2), question 3 | todo |
+| [LC2](#lc2) | The REPL: live-coded patterns, sounds from scratch | tbd | [LC1](#lc1), one decision | todo |
+| [LC3](#lc3) | Visuals synced to the waves | tbd | [LC2](#lc2), one decision | todo |
 | [EO1](#eo1) | `project.yaml` | s | none | done |
 | [EO2](#eo2) | `CLAUDE.md` with the shared rules | s | none | done |
 | [EO3](#eo3) | Confidential work stays out | s | none | done |
@@ -166,11 +166,8 @@ audio clock:
 
 1. **Where Python runs:** answered by the owner on 2026-11-29: in the
    browser, as the design above says.
-2. **Is live coding the first release?** If it is, the vision
-   ([DOC7](#doc7)) is written first, and [LC2](#lc2) waits on it.
-3. **Where the visuals live:** here, or as an engine in `creative_coding`,
-   which would share this lane, its tickets numbered in it. [LC3](#lc3) waits
-   on the answer.
+2. **Is live coding the first release?** Now [LC2's decision](#lc2-needs).
+3. **Where the visuals live:** now [LC3's decision](#lc3-needs).
 4. **Where it runs:** locally, or as a page under eigenomar.com, which adds a
    deployment, the headers a shared memory buffer between threads needs,
    and the parked tab icon. Nothing is served beyond the local machine until
@@ -220,8 +217,8 @@ audio clock:
   chose, and the new pattern replaces the playing one at the next cycle.
   Sounds are built from oscillators of each shape, envelopes and filters, on
   Web Audio's nodes, with no samples.
-- **Needs:** [LC1](#lc1), and open question 2. Its size is set once LC1 is
-  done.
+- **Needs:** [LC1](#lc1), and [its decision](#lc2-needs). Its size is set
+  once LC1 is done.
 - **Done when:**
   - [ ] an edit to a playing pattern, once evaluated, is heard from the next
         cycle, with no gap or doubled note at the boundary.
@@ -235,15 +232,28 @@ audio clock:
 - **Not in it:** the visuals ([LC3](#lc3)), samples, and serving it beyond
   the local machine (open question 4).
 
+<a id="lc2-needs"></a>
+
+#### needs: one decision
+
+1. **Is live coding the first release?** If it is, the vision
+   ([DOC7](#doc7)) is written first, and LC2 waits on it. None is proposed.
+
+   why: LC2 is the product's first code. If live coding is the first
+   release, its scope is the vision's to set, so LC2 can't start before
+   DOC7 without risking work the vision then changes.
+
+   open
+
 <a id="lc3"></a>
 
 ### LC3 · Visuals synced to the waves · tbd
 
 - **Do:** draw the waveform of what plays, and mark each event as it sounds,
   in time with the audio clock rather than the page's own.
-- **Needs:** [LC2](#lc2), and open question 3. Open question 4 too, if
-  it needs a memory buffer shared between threads. Its size is set once
-  they are answered.
+- **Needs:** [LC2](#lc2), and [its decision](#lc3-needs). Open question 4
+  too, if it needs a memory buffer shared between threads. Its size is set
+  once they are answered.
 - **Done when:**
   - [ ] the visuals show the waveform of what plays and mark each event.
   - [ ] measured over a minute, each mark lands within one frame of its
@@ -251,6 +261,19 @@ audio clock:
   - [ ] the visuals pause without stopping the sound, and follow the
         browser's reduced-motion setting.
 - **Not in it:** visuals that steer the sound.
+
+<a id="lc3-needs"></a>
+
+#### needs: one decision
+
+1. **Where the visuals live:** here, or as an engine in `creative_coding`,
+   which would share this lane, its tickets numbered in it. None is
+   proposed.
+
+   why: LC3's code, tests and tickets go in whichever repository holds the
+   visuals, so its work can't be planned, or started, until that is chosen.
+
+   open
 
 ## Ecosystem onboarding
 
@@ -440,6 +463,10 @@ moves this plan's tickets there, once ST3 is built.
 
 ## Log
 
+- 2026-12-17 · plan · Open questions 2 and 3 became LC2's and LC3's
+  decisions, each under its ticket in the shape the ecosystem's conventions
+  give decisions, so they are listed with the other open decisions. The
+  questions keep their numbers and point at them.
 - 2026-12-06 · plan · MIG7's heading takes its size from the Project, xs,
   which the index already had.
 - 2026-11-29 · plan · Added the live-coding lane, LC1–LC3, from the owner's
