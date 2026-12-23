@@ -1,5 +1,12 @@
 # fusic plan
 
+**Archived on 2026-12-23,** at fusic's planning cutover ([MIG7](https://github.com/eigenomarksamy/fusic/issues/8)):
+this file is read-only, the archive `project.yaml`'s `planning.archives`
+names, and fusic's tickets are its GitHub issues, each holding its ticket.
+Each open ticket moved into its issue, and its section here keeps its anchors
+and points there. The parked idea became [LC4](https://github.com/eigenomarksamy/fusic/issues/9). Done tickets, the
+log and the rest stay as they were.
+
 fusic is a factory of music. Its development started from scratch, and none
 of the product is built yet. This plan holds the bootstrap (B2), the first
 code, done, which set up the Python project, its tests and CI. It also
@@ -54,18 +61,18 @@ here, in a lane of their own, once they are planned.
 | Ticket | Title | Size | Needs | Status |
 | --- | --- | --- | --- | --- |
 | [B2](#b2) | The walking skeleton: Python with uv, a test and CI on Linux | s | none | done |
-| [LC1](#lc1) | Timing spike: Python patterns in a worker, TypeScript on Web Audio | m | none | todo |
-| [LC2](#lc2) | The REPL: live-coded patterns, sounds from scratch | tbd | [LC1](#lc1), one decision | todo |
-| [LC3](#lc3) | Visuals synced to the waves | tbd | [LC2](#lc2), one decision | todo |
+| [LC1](https://github.com/eigenomarksamy/fusic/issues/5) | Timing spike: Python patterns in a worker, TypeScript on Web Audio | m | none | moved to its issue on 2026-12-23 |
+| [LC2](https://github.com/eigenomarksamy/fusic/issues/6) | The REPL: live-coded patterns, sounds from scratch | tbd | [LC1](#lc1), one decision | moved to its issue on 2026-12-23 |
+| [LC3](https://github.com/eigenomarksamy/fusic/issues/7) | Visuals synced to the waves | tbd | [LC2](#lc2), one decision | moved to its issue on 2026-12-23 |
 | [EO1](#eo1) | `project.yaml` | s | none | done |
 | [EO2](#eo2) | `CLAUDE.md` with the shared rules | s | none | done |
 | [EO3](#eo3) | Confidential work stays out | s | none | done |
 | [EO4](#eo4) | `.gitattributes` with LF line endings | s | none | done |
 | [EO13](#eo13) | Linux and the lowercase drive letter | xs | [B2](#b2) | done |
 | [EO6](#eo6) | An issue for every open ticket | s | the owner's approval | done |
-| [DOC7](#doc7) | The product's documents | tbd | `meta-eigenomar` ST1 | todo |
-| [SCM7](#scm7) | The ecosystem's SCM strategy | tbd | `meta-eigenomar` ST2 | todo |
-| [MIG7](#mig7) | The backlog moves into GitHub issues | xs | `meta-eigenomar` ST3 | todo |
+| [DOC7](https://github.com/eigenomarksamy/fusic/issues/2) | The product's documents | tbd | `meta-eigenomar` ST1 | moved to its issue on 2026-12-23 |
+| [SCM7](https://github.com/eigenomarksamy/fusic/issues/3) | The ecosystem's SCM strategy | tbd | `meta-eigenomar` ST2 | moved to its issue on 2026-12-23 |
+| [MIG7](https://github.com/eigenomarksamy/fusic/issues/8) | The backlog moves into GitHub issues | xs | `meta-eigenomar` ST3 | moved to its issue on 2026-12-23 |
 
 ## Parked
 
@@ -74,7 +81,7 @@ ticket.
 
 | Idea | Why it waits | Becomes a ticket when |
 | --- | --- | --- |
-| The ecosystem's tab icon: every app under eigenomar.com shows eigenomar.com's lambda with its two colors swapped (shared decision SD5) | fusic has no page and no deployment yet | the first release plans a page served under eigenomar.com. Its lane takes the icon as a ticket, or as part of its deploy ticket |
+| The ecosystem's tab icon: every app under eigenomar.com shows eigenomar.com's lambda with its two colors swapped (shared decision SD5) | fusic has no page and no deployment yet | promoted at the cutover on 2026-12-23 to [LC4](https://github.com/eigenomarksamy/fusic/issues/9), which waits on [LC3's decision 2](https://github.com/eigenomarksamy/fusic/issues/7) and the page's deployment |
 
 ## Bootstrap
 
@@ -134,167 +141,46 @@ release's to plan.
 ## Live coding
 
 A REPL in the browser that makes sounds from code, with visuals synced to
-the waves. Its direction and design are [LC1's design](#lc1-design), which
-the lane's tickets follow.
+the waves. Its direction and design are in LC1's issue,
+[#5](https://github.com/eigenomarksamy/fusic/issues/5), which the lane's tickets follow.
 
 ### Questions for the owner
 
 1. **Where Python runs:** answered by the owner on 2026-11-29: in the
-   browser, as [LC1's design](#lc1-design) says.
-2. **Is live coding the first release?** Now [LC2's decision](#lc2-needs).
-3. **Where the visuals live:** now [LC3's decision](#lc3-needs).
-4. **Where it runs:** now [LC3's decision 2](#lc3-needs).
+   browser, as LC1's design, in [#5](https://github.com/eigenomarksamy/fusic/issues/5), says.
+2. **Is live coding the first release?** Now LC2's decision, in [#6](https://github.com/eigenomarksamy/fusic/issues/6).
+3. **Where the visuals live:** now LC3's decision 1, in [#7](https://github.com/eigenomarksamy/fusic/issues/7).
+4. **Where it runs:** now LC3's decision 2, in [#7](https://github.com/eigenomarksamy/fusic/issues/7).
 
 <a id="lc1"></a>
 
 ### LC1 · Timing spike: Python patterns in a worker, TypeScript on Web Audio · m
 
-- **Do:** prove the design's timing before building on it, with the smallest
-  code that shows it.
-  - **Patterns:** a minimal pattern engine in Python, in `src/fusic/`: a
-    pattern answers a span of cycles with its events, and a sequence, a stack
-    and a change of speed are enough to build a rhythm from.
-  - **Runtimes:** the same engine, unchanged, in a Web Worker on Pyodide and
-    on MicroPython.
-  - **Scheduler:** in TypeScript, booking each event ahead on the audio
-    clock, with an oscillator and a gain envelope per note.
-  - **Page:** plays a fixed pattern, picks the runtime, and reports what it
-    measures.
-  - **Toolchain:** the smallest JavaScript toolchain that builds and checks
-    the TypeScript on Windows and Linux, chosen here.
-- **Needs:** nothing.
-- **Done when:**
-  - [ ] `uv run pytest` tests the pattern engine: for a pattern and a span,
-        the events and their times.
-  - [ ] the page plays the pattern in Chrome and Firefox on Windows, from
-        Pyodide and from MicroPython.
-  - [ ] for each runtime, over five minutes at 120 BPM with the main thread
-        stalled for 50 ms every second, no event is booked after its start
-        time, as the page's log shows.
-  - [ ] the result records each runtime's cold start, from loading the page
-        to the first note, its time to compute 200 ms of events, and its
-        count of late events. It chooses the runtime for [LC2](#lc2), or
-        says why Python can't keep time.
-  - [ ] the TypeScript's build and checks run on Windows and Linux, CI runs
-        them, and `CLAUDE.md`'s commands list them.
-- **Not in it:** the editor, live edits, sounds beyond a sine with an
-  envelope, the visuals and any deployment.
+Moved to its issue, [#5](https://github.com/eigenomarksamy/fusic/issues/5), at the planning cutover on
+2026-12-23, and the issue holds it now. This section as it was is
+[at `d3212c4`](https://github.com/eigenomarksamy/fusic/blob/d3212c402b618ed1ced53a4e06a0cc7058b1188b/docs/plan.md#lc1).
 
 <a id="lc1-design"></a>
-
-#### design
-
-The lane's direction and design, which [LC2](#lc2) and [LC3](#lc3) follow
-too.
-
-A REPL in the browser: code written in fusic's own pattern language plays
-sounds built from scratch, from oscillators, envelopes and filters, with no
-samples. An edit is heard from the next cycle, and visuals draw the waves in
-sync with the sound. The language is fusic's own, inspired by live-coding
-REPLs such as Strudel, and none of their code is copied.
-
-The owner chose on 2026-11-29 to run it in the browser, with
-the patterns in Python and the time-critical parts in TypeScript (open
-question 1). Timing is the risk, so the design keeps every note on the
-audio clock:
-
-- **Patterns are pure functions of time.** A pattern plays nothing: asked
-  for a span of cycles, it returns the events in it, each with its exact
-  start and end. The language's speed then decides only how fast a span is
-  computed, never when a note sounds.
-- **Python runs the patterns, in a Web Worker,** on Pyodide or MicroPython,
-  which LC1 chooses between. The same code runs in CPython under
-  `uv run pytest`.
-- **A TypeScript scheduler books ahead on the audio clock.** Every 25 ms or
-  so, it asks the worker for the next 100 to 200 ms of events and books each
-  at its time with Web Audio, through `start(t)` and `setValueAtTime(t)`. A
-  stalled main thread then delays an edit, never a note.
-- **Sound is made on the audio thread,** by Web Audio's own nodes, or an
-  AudioWorklet for what they can't make. Python never runs there.
-- **An edit takes effect on the next cycle,** so the new pattern replaces the
-  old one on a boundary, never mid-note.
-- **Visuals follow the audio clock,** reading its output time and an
-  `AnalyserNode` each frame, so they stay within one frame of the sound.
 
 <a id="lc2"></a>
 
 ### LC2 · The REPL: live-coded patterns, sounds from scratch · tbd
 
-- **Do:** an editor on the page, where Python code defines patterns.
-  Evaluating it runs the code in the worker on the runtime [LC1](#lc1)
-  chose, and the new pattern replaces the playing one at the next cycle.
-  Sounds are built from oscillators of each shape, envelopes and filters, on
-  Web Audio's nodes, with no samples. It follows
-  [LC1's design](#lc1-design).
-- **Needs:** [LC1](#lc1), and [its decision](#lc2-needs). Its size is set
-  once LC1 is done.
-- **Done when:**
-  - [ ] an edit to a playing pattern, once evaluated, is heard from the next
-        cycle, with no gap or doubled note at the boundary.
-  - [ ] code with an error keeps the last good pattern playing, and the page
-        shows the error.
-  - [ ] a pattern can choose the oscillator's shape (sine, square, saw or
-        triangle), its envelope and a filter for each note.
-  - [ ] evaluating and stopping work by keyboard.
-  - [ ] `uv run pytest` covers the pattern language, and the TypeScript's
-        checks pass on Windows and Linux.
-- **Not in it:** the visuals ([LC3](#lc3)), samples, and serving it beyond
-  the local machine ([LC3's decision 2](#lc3-needs)).
+Moved to its issue, [#6](https://github.com/eigenomarksamy/fusic/issues/6), at the planning cutover on
+2026-12-23, and the issue holds it now. This section as it was is
+[at `d3212c4`](https://github.com/eigenomarksamy/fusic/blob/d3212c402b618ed1ced53a4e06a0cc7058b1188b/docs/plan.md#lc2).
 
 <a id="lc2-needs"></a>
-
-#### needs: one decision
-
-1. **Is live coding the first release?** If it is, the vision
-   ([DOC7](#doc7)) is written first, and LC2 waits on it. None is proposed.
-
-   why: LC2 is the product's first code. If live coding is the first
-   release, its scope is the vision's to set, so LC2 can't start before
-   DOC7 without risking work the vision then changes.
-
-   open
 
 <a id="lc3"></a>
 
 ### LC3 · Visuals synced to the waves · tbd
 
-- **Do:** draw the waveform of what plays, and mark each event as it sounds,
-  in time with the audio clock rather than the page's own, as
-  [LC1's design](#lc1-design) says.
-- **Needs:** [LC2](#lc2), and [its decisions](#lc3-needs). Its size is set
-  once they are answered.
-- **Done when:**
-  - [ ] the visuals show the waveform of what plays and mark each event.
-  - [ ] measured over a minute, each mark lands within one frame of its
-        note's start, about 17 ms at 60 Hz.
-  - [ ] the visuals pause without stopping the sound, and follow the
-        browser's reduced-motion setting.
-- **Not in it:** visuals that steer the sound.
+Moved to its issue, [#7](https://github.com/eigenomarksamy/fusic/issues/7), at the planning cutover on
+2026-12-23, and the issue holds it now. This section as it was is
+[at `d3212c4`](https://github.com/eigenomarksamy/fusic/blob/d3212c402b618ed1ced53a4e06a0cc7058b1188b/docs/plan.md#lc3).
 
 <a id="lc3-needs"></a>
-
-#### needs: two decisions
-
-1. **Where the visuals live:** here, or as an engine in `creative_coding`,
-   which would share this lane, its tickets numbered in it. None is
-   proposed.
-
-   why: LC3's code, tests and tickets go in whichever repository holds the
-   visuals, so its work can't be planned, or started, until that is chosen.
-
-   open
-
-2. **Where it runs:** locally, or as a page under eigenomar.com, which adds
-   a deployment, the headers a memory buffer shared between threads needs,
-   and the parked tab icon. Nothing is served beyond the local machine until
-   it is answered. None is proposed.
-
-   why: if LC3's visuals read the sound through a memory buffer shared
-   between threads, the page needs the headers that allow one, and where it
-   runs decides who sets them, so LC3's design can't settle on that buffer
-   until this is chosen.
-
-   open
 
 ## Ecosystem onboarding
 
@@ -431,59 +317,33 @@ moves this plan's tickets there, once ST3 is built.
 
 ### DOC7 · The product's documents · tbd
 
-- **Do:** write this repository's product vision, architecture, design,
-  testing strategy, and verification and validation (V&V) documents, in the
-  shape the ecosystem's document standard sets. Nothing exists yet beyond the
-  README's line that fusic is a factory of music, so the vision comes first,
-  and the architecture, design and testing strategy say what the first
-  release will build and how it will be checked. A document the first
-  release can't settle yet says so, and what settles it.
-- **Needs:** the ecosystem's document standard (`meta-eigenomar` ST1).
-- **Done when:** each of the five documents exists, or names the file or
-  section that holds it, and follows the standard's outline. `project.yaml`
-  names them under the standard's keys, and the ecosystem's validator passes.
-  Nothing in them is confidential, since this repository is public.
+Moved to its issue, [#2](https://github.com/eigenomarksamy/fusic/issues/2), at the planning cutover on
+2026-12-23, and the issue holds it now. This section as it was is
+[at `d3212c4`](https://github.com/eigenomarksamy/fusic/blob/d3212c402b618ed1ced53a4e06a0cc7058b1188b/docs/plan.md#doc7).
 
 <a id="scm7"></a>
 
 ### SCM7 · The ecosystem's SCM strategy · tbd
 
-- **Do:** adopt the ecosystem's SCM strategy through its adoption checklist:
-  CI, branching, protection of `main`, versioning and releases, the health
-  report and dependency updates. There is no code, CI or deployment yet, so
-  what needs code, such as the CI job, is set up with the first ticket that
-  adds code, and the CI job is what [EO13](#eo13) records as covering Linux.
-- **Needs:** the ecosystem's SCM strategy (`meta-eigenomar` ST2).
-- **Done when:** every item on the checklist is applied here, recorded here as
-  an exception the strategy allows, with its reason, or, where it needs code,
-  named in the first code ticket's done-when. `project.yaml`'s `delivery` and
-  `CLAUDE.md` say what runs, and the ecosystem's validator passes.
+Moved to its issue, [#3](https://github.com/eigenomarksamy/fusic/issues/3), at the planning cutover on
+2026-12-23, and the issue holds it now. This section as it was is
+[at `d3212c4`](https://github.com/eigenomarksamy/fusic/blob/d3212c402b618ed1ced53a4e06a0cc7058b1188b/docs/plan.md#scm7).
 
 <a id="mig7"></a>
 
 ### MIG7 · The backlog moves into GitHub issues · xs
 
-- **Do:** move this plan's planning to GitHub all at once, following the
-  cutover steps of the ecosystem's standard `meta-eigenomar` ST3. Each open
-  ticket's content moves into its issue's body, keeping its id and its issue's
-  `<id>: <title>`. [Parked](#parked)'s ideas become draft items in the Project
-  with status `idea`, hard needs are blocked-by links, and size, status and
-  priority live only in the Project. Done, dropped and moved tickets stay here
-  as a frozen archive, and each open ticket's anchor stays, linking its issue.
-- **Needs:** GitHub as the home of the backlog (`meta-eigenomar` ST3), which
-  includes the ecosystem's own cutover first and the backlog's backup. DOC7 is
-  a planning need: the plan's direction moves into the vision before this plan
-  retires.
-- **Done when:** every open ticket's content is in its issue, and this file
-  holds only the archive and the anchors. `project.yaml`'s `documents.plan` is
-  `null` and `planning.source` names GitHub, the ecosystem's validator passes,
-  nothing confidential is in any issue, since this repository is public, and
-  the owner approved the cutover. Bringing tickets up to the ecosystem's
-  ticket standard (`meta-eigenomar` ST4) isn't part of it: each ticket follows
-  it when it is picked up.
+Moved to its issue, [#8](https://github.com/eigenomarksamy/fusic/issues/8), at the planning cutover on
+2026-12-23, and the issue holds it now. This section as it was is
+[at `d3212c4`](https://github.com/eigenomarksamy/fusic/blob/d3212c402b618ed1ced53a4e06a0cc7058b1188b/docs/plan.md#mig7).
 
 ## Log
 
+- 2026-12-23 · MIG7 · The planning cutover: LC1–LC3, DOC7, SCM7 and MIG7
+  moved into their issues, #5–#7, #2, #3 and #8, which hold them now, and
+  this file became a read-only archive. The parked tab icon became LC4, #9.
+  `project.yaml`'s `planning.source` is `github`, and `documents.plan` is
+  `null`.
 - 2026-12-23 · plan · Before the cutover (MIG7), the live-coding lane's
   direction and design moved into LC1, as its design, which LC2 and LC3
   follow, and open question 4 became LC3's decision 2, in the shape the

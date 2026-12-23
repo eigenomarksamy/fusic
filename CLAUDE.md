@@ -28,12 +28,15 @@ The tests pass when started from `c:\` as well as from `C:\`.
 
 ## plan
 
-[docs/plan.md](docs/plan.md) is the plan. Ticket ids are a lane prefix and a
-number (EO1) and are never reused or renumbered. Each ticket has a stable
-anchor, its id in lowercase, above its heading. When work ships, update the
-ticket's status in the index, add a result with the commit, and add a line to
-the log. This repository is public, so confidential work never goes in the
-plan or anywhere else here.
+Since the planning cutover on 2026-12-23 (MIG7), the tickets are this
+repository's GitHub issues: each issue's title starts with its ticket's id,
+and its body holds the ticket. Ticket ids are a lane prefix and a number (LC1)
+and are never reused or renumbered. When work ships, write the ticket's
+result in its issue, with the commit, and close it. A new ticket is a new
+issue. [docs/plan.md](docs/plan.md) is the old plan, a read-only archive that
+keeps the done tickets, the log and every ticket's anchor. This repository is
+public, so issues, titles and every file here are public, and confidential
+work never goes in any of them.
 
 ## design
 

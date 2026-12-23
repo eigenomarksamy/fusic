@@ -14,8 +14,13 @@ tags: [music]
 links:
   deployment: null                 # not deployed
 
+planning:                          # cut over on 2026-12-23 (MIG7): the tickets are this repository's issues
+  source: github
+  archives:                        # the old plan, read-only, keeping its anchors and its done tickets
+    - docs/plan.md
+
 documents:
-  plan: docs/plan.md
+  plan: null                       # its issues since the cutover
   architecture: null               # none yet: DOC7 writes it
   engineering: null
   decisions: null
