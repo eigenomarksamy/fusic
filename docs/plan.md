@@ -133,45 +133,17 @@ release's to plan.
 
 ## Live coding
 
-A REPL in the browser: code written in fusic's own pattern language plays
-sounds built from scratch, from oscillators, envelopes and filters, with no
-samples. An edit is heard from the next cycle, and visuals draw the waves in
-sync with the sound. The language is fusic's own, inspired by live-coding
-REPLs such as Strudel, and none of their code is copied.
-
-**Design.** The owner chose on 2026-11-29 to run it in the browser, with
-the patterns in Python and the time-critical parts in TypeScript (open
-question 1). Timing is the risk, so the design keeps every note on the
-audio clock:
-
-- **Patterns are pure functions of time.** A pattern plays nothing: asked
-  for a span of cycles, it returns the events in it, each with its exact
-  start and end. The language's speed then decides only how fast a span is
-  computed, never when a note sounds.
-- **Python runs the patterns, in a Web Worker,** on Pyodide or MicroPython,
-  which [LC1](#lc1) chooses between. The same code runs in CPython under
-  `uv run pytest`.
-- **A TypeScript scheduler books ahead on the audio clock.** Every 25 ms or
-  so, it asks the worker for the next 100 to 200 ms of events and books each
-  at its time with Web Audio, through `start(t)` and `setValueAtTime(t)`. A
-  stalled main thread then delays an edit, never a note.
-- **Sound is made on the audio thread,** by Web Audio's own nodes, or an
-  AudioWorklet for what they can't make. Python never runs there.
-- **An edit takes effect on the next cycle,** so the new pattern replaces the
-  old one on a boundary, never mid-note.
-- **Visuals follow the audio clock,** reading its output time and an
-  `AnalyserNode` each frame, so they stay within one frame of the sound.
+A REPL in the browser that makes sounds from code, with visuals synced to
+the waves. Its direction and design are [LC1's design](#lc1-design), which
+the lane's tickets follow.
 
 ### Questions for the owner
 
 1. **Where Python runs:** answered by the owner on 2026-11-29: in the
-   browser, as the design above says.
+   browser, as [LC1's design](#lc1-design) says.
 2. **Is live coding the first release?** Now [LC2's decision](#lc2-needs).
 3. **Where the visuals live:** now [LC3's decision](#lc3-needs).
-4. **Where it runs:** locally, or as a page under eigenomar.com, which adds a
-   deployment, the headers a shared memory buffer between threads needs,
-   and the parked tab icon. Nothing is served beyond the local machine until
-   it is answered.
+4. **Where it runs:** now [LC3's decision 2](#lc3-needs).
 
 <a id="lc1"></a>
 
@@ -208,6 +180,42 @@ audio clock:
 - **Not in it:** the editor, live edits, sounds beyond a sine with an
   envelope, the visuals and any deployment.
 
+<a id="lc1-design"></a>
+
+#### design
+
+The lane's direction and design, which [LC2](#lc2) and [LC3](#lc3) follow
+too.
+
+A REPL in the browser: code written in fusic's own pattern language plays
+sounds built from scratch, from oscillators, envelopes and filters, with no
+samples. An edit is heard from the next cycle, and visuals draw the waves in
+sync with the sound. The language is fusic's own, inspired by live-coding
+REPLs such as Strudel, and none of their code is copied.
+
+The owner chose on 2026-11-29 to run it in the browser, with
+the patterns in Python and the time-critical parts in TypeScript (open
+question 1). Timing is the risk, so the design keeps every note on the
+audio clock:
+
+- **Patterns are pure functions of time.** A pattern plays nothing: asked
+  for a span of cycles, it returns the events in it, each with its exact
+  start and end. The language's speed then decides only how fast a span is
+  computed, never when a note sounds.
+- **Python runs the patterns, in a Web Worker,** on Pyodide or MicroPython,
+  which LC1 chooses between. The same code runs in CPython under
+  `uv run pytest`.
+- **A TypeScript scheduler books ahead on the audio clock.** Every 25 ms or
+  so, it asks the worker for the next 100 to 200 ms of events and books each
+  at its time with Web Audio, through `start(t)` and `setValueAtTime(t)`. A
+  stalled main thread then delays an edit, never a note.
+- **Sound is made on the audio thread,** by Web Audio's own nodes, or an
+  AudioWorklet for what they can't make. Python never runs there.
+- **An edit takes effect on the next cycle,** so the new pattern replaces the
+  old one on a boundary, never mid-note.
+- **Visuals follow the audio clock,** reading its output time and an
+  `AnalyserNode` each frame, so they stay within one frame of the sound.
+
 <a id="lc2"></a>
 
 ### LC2 · The REPL: live-coded patterns, sounds from scratch · tbd
@@ -216,7 +224,8 @@ audio clock:
   Evaluating it runs the code in the worker on the runtime [LC1](#lc1)
   chose, and the new pattern replaces the playing one at the next cycle.
   Sounds are built from oscillators of each shape, envelopes and filters, on
-  Web Audio's nodes, with no samples.
+  Web Audio's nodes, with no samples. It follows
+  [LC1's design](#lc1-design).
 - **Needs:** [LC1](#lc1), and [its decision](#lc2-needs). Its size is set
   once LC1 is done.
 - **Done when:**
@@ -230,7 +239,7 @@ audio clock:
   - [ ] `uv run pytest` covers the pattern language, and the TypeScript's
         checks pass on Windows and Linux.
 - **Not in it:** the visuals ([LC3](#lc3)), samples, and serving it beyond
-  the local machine (open question 4).
+  the local machine ([LC3's decision 2](#lc3-needs)).
 
 <a id="lc2-needs"></a>
 
@@ -250,9 +259,9 @@ audio clock:
 ### LC3 · Visuals synced to the waves · tbd
 
 - **Do:** draw the waveform of what plays, and mark each event as it sounds,
-  in time with the audio clock rather than the page's own.
-- **Needs:** [LC2](#lc2), and [its decision](#lc3-needs). Open question 4
-  too, if it needs a memory buffer shared between threads. Its size is set
+  in time with the audio clock rather than the page's own, as
+  [LC1's design](#lc1-design) says.
+- **Needs:** [LC2](#lc2), and [its decisions](#lc3-needs). Its size is set
   once they are answered.
 - **Done when:**
   - [ ] the visuals show the waveform of what plays and mark each event.
@@ -264,7 +273,7 @@ audio clock:
 
 <a id="lc3-needs"></a>
 
-#### needs: one decision
+#### needs: two decisions
 
 1. **Where the visuals live:** here, or as an engine in `creative_coding`,
    which would share this lane, its tickets numbered in it. None is
@@ -272,6 +281,18 @@ audio clock:
 
    why: LC3's code, tests and tickets go in whichever repository holds the
    visuals, so its work can't be planned, or started, until that is chosen.
+
+   open
+
+2. **Where it runs:** locally, or as a page under eigenomar.com, which adds
+   a deployment, the headers a memory buffer shared between threads needs,
+   and the parked tab icon. Nothing is served beyond the local machine until
+   it is answered. None is proposed.
+
+   why: if LC3's visuals read the sound through a memory buffer shared
+   between threads, the page needs the headers that allow one, and where it
+   runs decides who sets them, so LC3's design can't settle on that buffer
+   until this is chosen.
 
    open
 
@@ -463,6 +484,11 @@ moves this plan's tickets there, once ST3 is built.
 
 ## Log
 
+- 2026-12-23 · plan · Before the cutover (MIG7), the live-coding lane's
+  direction and design moved into LC1, as its design, which LC2 and LC3
+  follow, and open question 4 became LC3's decision 2, in the shape the
+  ecosystem's conventions give decisions, so it is listed with the other open
+  decisions. The question keeps its number and points at it.
 - 2026-12-17 · plan · Open questions 2 and 3 became LC2's and LC3's
   decisions, each under its ticket in the shape the ecosystem's conventions
   give decisions, so they are listed with the other open decisions. The
